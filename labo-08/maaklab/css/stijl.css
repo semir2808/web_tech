@@ -1,0 +1,201 @@
+/* stijl.css - labo 8, maaklab (reset.css and fonts.css are linked before this file) */
+
+/* === tokens: colours, fonts, sizes, and one duration and one curve (8.1) === */
+:root {
+  --oppervlak: hsl(210 20% 97%);
+  --inkt: hsl(215 30% 14%);
+  --gedempt: hsl(215 10% 42%);
+  --accent: hsl(215 70% 40%);
+  --lijn: hsl(40 25% 80%);
+  --tekst: "Atkinson Hyperlegible";
+  --duur: 200ms;
+  --hoeke: 0.5rem;
+
+  /* type scale, ratio 1.25 */
+  --text-s: 0.8rem;
+  --text-m: 1rem;
+  --text-l: 1.25rem;
+  --text-xl: 1.563rem;
+  --text-xxl: 1.953rem;
+  --text-xxxl: 2.441rem;
+
+  /* spacing scale, doubling */
+  --space-xs: 0.25rem;
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 2rem;
+  --space-xl: 4rem;
+}
+
+/* === base === */
+body {
+  background-color: var(--oppervlak);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+/* === header: links with an underline that grows from the left (8.3, 8.6) === */
+header {
+  display: flex;
+  justify-content: space-between;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  border-bottom: 1px solid var(--lijn);
+  align-items: center;
+  padding: var(--space-m) var(--space-l);
+}
+
+body {
+  min-height: 100vh;
+}
+
+main {
+}
+
+header ul {
+  display: flex;
+  gap: var(--space-m);
+  list-style-type: none;
+}
+
+header li {
+  position: relative;
+  padding: var(--space-xs) 0;
+}
+
+header a {
+  text-decoration: none;
+  color: black;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.naam {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+/* === cards: transition on the base state (8.2), lift on hover and focus-within === */
+header a::before {
+  content: "";
+  background-color: var(--accent);
+  width: 100%;
+  height: 2px;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  transform: scalex(0);
+  transform-origin: 0;
+  transition: all 0.5s;
+}
+
+header a {
+  transition: all 0.5s;
+}
+
+header a:hover::before {
+  transform: scalex(1);
+}
+
+header a:hover {
+  color: var(--accent);
+  transform: scalex(1);
+}
+
+main {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-l);
+  font-family: var(--tekst);
+}
+
+main h2 {
+  font-size: var(--text-xl);
+  padding-bottom: var(--space-s);
+}
+
+main h2::after {
+  content: "";
+  width: 3rem;
+  height: 0.25rem;
+  background-color: var(--accent);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+
+h2 {
+  position: relative;
+}
+
+.kaarten {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-l);
+  list-style: none;
+  padding: 0;
+}
+
+.kaart {
+  min-width: 15rem;
+  background-color: white;
+  border: 1px solid var(--lijn);
+  border-radius: var(--hoeke);
+  padding: var(--space-m);
+  display: flex;
+  flex-direction: column;
+}
+
+.kaart > * {
+  padding-bottom: var(--space-s);
+}
+
+.kaart p {
+  flex-grow: 1;
+  color: var(--gedempt);
+}
+
+.datum {
+  font-size: var(--text-s);
+  color: var(--accent);
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.kaart h3 {
+  font-size: var(--space-l);
+  line-height: 1.3;
+  color: var(--gedempt);
+}
+
+.knop {
+  background-color: var(--accent);
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  padding: var(--space-s) var(--space-l);
+  border-radius: var(--hoeke);
+  align-self: flex-start;
+}
+
+.knop:hover {
+  background-color: var(--inkt);
+  scale: 0.97;
+}
+
+.kaart:hover {
+  transform: translatey(-0.25rem);
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.15);
+}
+
+footer {
+  border-top: 1px solid var(--lijn);
+  padding: var(--space-m) var(--space-l);
+  color: var(--gedempt);
+  font-size: var(--text-s);
+}
+
+/* === hover only where hovering exists (6.9) === */
+@media (hover: hover) {
+}
+
+/* === footer === */
+
+/* === reduced motion (8.5) === */
