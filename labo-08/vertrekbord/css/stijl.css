@@ -2,15 +2,129 @@
 
 /* === tokens: a dark board === */
 :root {
+  --oppervlak: hsl(210 30% 10%);
+  --inkt: hsl(45 30% 92%);
+  --gedempt: hsl(210 10% 65%);
+  --accent: hsl(45 95% 55%);
+  --lijn: hsl(210 15% 25%);
+  --tekst: "Atkinson Hyperlegible";
+  --duur: 200ms;
+  --hoeken: 0.5rem;
 
+  /* type scale, ratio 1.25 */
+  --text-s: 0.8rem;
+  --text-m: 1rem;
+  --text-l: 1.25rem;
+  --text-xl: 1.563rem;
+  --text-xxl: 1.953rem;
+  --text-xxxl: 2.441rem;
+
+  /* spacing scale, doubling */
+  --space-xs: 0.25rem;
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 2rem;
+  --space-xl: 4rem;
 }
 
 /* === base: header, list, footer at the bottom (4.7) === */
+body {
+  background-color: var(--oppervlak);
+  color: var(--inkt);
+  padding: var(--space-l);
+  font-family: "Atkinson Hyperlegible";
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
 
-/* === the live dot: a pseudo-element that pulses (8.4, 8.6) === */
+.naam {
+  color: var(--gedempt);
+  text-transform: uppercase;
+  font-size: var(--text-s);
+}
 
-/* === the departures === */
+header h1 {
+  padding: var(--space-xs) 0;
+}
 
-/* === the loading ring and the extra departure (8.4) === */
+.live {
+  color: var(--accent);
+  text-transform: uppercase;
+  font-size: var(--text-s);
+  letter-spacing: 0.1em;
+  font-weight: bold;
+}
 
-/* === reduced motion (8.5) === */
+.live::before {
+  content: "";
+  height: 0.5rem;
+  width: 0.5rem;
+  background-color: var(--accent);
+  border-radius: 0.5rem;
+  display: inline-block;
+  margin-right: 0.3rem;
+}
+
+.vertrekken {
+  display: flex;
+  flex-direction: column;
+  margin-left: none;
+  padding-left: 0;
+}
+
+main {
+  flex: 1;
+}
+
+.vertrek {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: var(--space-l);
+  border-bottom: var(--lijn) 1px solid;
+  padding: var(--space-m) 0;
+}
+
+.status {
+  place-self: end;
+}
+
+.vertrokken {
+  color: var(--gedempt);
+}
+
+.tijd {
+  font-size: var(--text-l);
+  font-weight: bold;
+}
+
+.vertrokken .status {
+  font-size: 0.6rem;
+  letter-spacing: 0.1rem;
+}
+
+.status {
+  font-size: 0.8rem;
+}
+
+.extra {
+  color: var(--accent);
+}
+
+.laden::before {
+  content: "";
+  display: inline-block;
+  margin-right: 0.3rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 0.5rem;
+  border: solid 3px var(--gedempt);
+  border-top-color: var(--accent);
+  vertical-align: middle;
+}
+
+footer {
+  display: fex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
