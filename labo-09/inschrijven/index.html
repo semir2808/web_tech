@@ -22,6 +22,68 @@
     <p class="lead">Vul het formulier in. Je krijgt binnen de twee werkdagen een bevestiging.</p>
 
     <!-- your form goes here -->
+    <form action="bedankt.html" method="get">
+      <fieldset>
+        <legend>Wie ben je?</legend>
+        <div class="veld">
+          <label for="naam">naam</label>
+          <input type="text" name="naam" id="naam" required minlength="2" autocomplete="name">
+        </div>
+        <div class="veld">
+          <label for="mail">E-mailadres</label>
+          <input type="email" id="mail" name="mail" required autocomplete="email">
+        </div>
+        <div class="veld">
+          <label for="gsm">telefoon</label>
+          <input type="tel" id="gsm" name="gsm" autocomplete="tel">
+          <p class="hint">niet verplict. alleen als we je dringend moeten bereiken.</p>
+        </div>
+        <div class="veld">
+          <label for="postcode">postcode</label>
+          <input type="text" id="postcode" name="postcode" inputmode="numeric" pattern="[1-9][0-9]{3}" title="vier cijfers, bijvoorbeeld 2050" autocomplete="postal-code">
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>welke workshop?</legend>
+        <div class="veld">
+          <label for="workshop">workshop</label>
+          <select id="workshop" name="workshop" required>
+            <option value="">kies een workshop</option>
+            <option value="workshop1">workshop1</option>
+            <option value="workshop2">workshop2</option>
+          </select>
+        </div>
+        <div class="veld">
+          <label for="deelnemers">aantal deelnemers</label>
+          <input type="number" name="deelnemers" id="deelnemers" placeholder="1">
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>heb je er varing?</legend>
+        <div>
+            <input type="radio" id="ervaring-geen" name="ervaring" value="geen" checked>
+            <label for="ervaring-geen">nog geen</label>
+        </div>
+        <div>
+          <input type="radio" id="ervaring-beetje" name="ervaring" value="beetje">
+          <label for="ervaring-beetje">een beetje</label>
+        </div>
+        <div>
+          <input type="radio" id="ervaring-veel" name="ervaring" value="veel">
+          <label for="ervaring-veel">veel</label>
+        </div>
+      </fieldset>
+      <div class="veld">
+        <label for="vraag">opmerking of vraag</label>
+        <textarea id="vraag" name="vraag" rows="4"></textarea>
+      </div>
+      <div class=""keuze>
+        <input type="checkbox" id="akkoord" name="akkoord" vaalue="ja" required>
+        <label for="akkoord">ik ga akkoord met het huisregelement</label>
+      </div>
+      <button>SHCIJF JE IN</button>
+    </form>
   </main>
   <footer>
     <p>Maaklab Linkeroever · Blancefloerlaan, Antwerpen · open op woensdag en zaterdag</p>
