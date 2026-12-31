@@ -35,126 +35,119 @@
   --space-xl: 4rem;
 }
 
-/* === base === */
+body {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100svh;
+}
 
-/* === the hero: photo as background, text on a dark panel (7.10, F7.10) === */
+main {
+  background-color: var(--oppervlak);
+}
+
 .held {
   background-image: url(../afbeeldingen/kaaien.jpg);
   background-size: cover;
+  background-position: center;
   background-repeat: no-repeat;
-  min-height: 70svh;
-  position: relative;
+  padding: 10rem 2rem 2rem 2rem;
 }
 
 .paneel {
-  position: absolute;
-  bottom: clamp(1rem, 5vw, 4rem);
-  left: clamp(1rem, 5vw, 4rem);
-  right: clamp(1rem, 5vw, 4rem);
-  max-width: 36rem;
-  padding: var(--space-l);
-  color: white;
   background-color: var(--vlak);
+  color: white;
+  padding: 1.5rem;
+  max-width: fit-content;
+}
+
+.paneel p {
+  color: var(--oppervlak);
+  font-family: verdana;
 }
 
 .bovenkop {
-  font-size: var(--text-s);
-  font-weight: bold;
   text-transform: uppercase;
-  letter-spacing: 0.12rem;
-  padding-bottom: var(--space-s);
-}
-
-.held h1 {
-  font-size: clamp(2rem, 4vw + 1rem, 3.5rem);
-  font-weight: bold;
-  line-height: 1.1;
-  padding-bottom: var(--space-m);
+  font-size: var(--text-s);
+  line-height: 1.5rem;
 }
 
 .lead {
-  padding-bottom: var(--space-l);
+  color: var(--oppervlak);
+  line-height: 1.5rem;
+  width: 35ch;
+  padding: 1rem 0;
 }
 
 .knop {
   background-color: var(--accent);
-  color: var(--lijn);
+  color: white;
+  padding: 0.5rem 1.5rem;
   text-decoration: none;
-  font-weight: bold;
-  padding: var(--space-s) var(--space-l);
+  font-family: verdana;
+  font-size: var(--text-s);
 }
 
-.knop:hover,
-.knop:focus {
-  background-color: var(--lijn);
+.tekst {
+  padding: 3rem 1rem 0rem 1rem;
+  line-height: 1.3rem;
+  font-family: verdana;
+  font-size: var(--text-s);
+}
+
+.tekst h2,
+.praktisch h2 {
   color: var(--accent);
+  font-family: fraunces;
+  padding-bottom: 0.5rem;
 }
 
-main {
-  max-width: 64rem;
-  margin: 0 auto;
-  padding: var(--space-xl) var(--space-m);
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--space-l);
-}
-
-main > * {
-  min-width: 18rem;
-  max-width: 65ch;
-  padding-bottom: var(--space-m);
-}
-
-main h2 {
-  font-size: var(--text-xl);
-  color: var(--accent);
-  padding-bottom: var(--space-s);
+.tekst p:nth-of-type(2) {
+  padding-top: 1rem;
 }
 
 .praktisch {
-  border: 1px solid var(--lijn);
-  padding: var(--space-m);
-  padding-bottom: var(--space-xl);
-  min-height: 18rem;
+  border: 1px var(--lijn) solid;
+  margin: 3rem 1rem;
+  padding: 1rem;
   background-image: url(../afbeeldingen/kompas.png);
-  background-size: 8rem;
-  background-position: right 1rem bottom 1rem;
   background-repeat: no-repeat;
+  background-size: 25%;
+  background-position: right bottom;
+}
+
+.praktisch h2 {
+  color: var(--accent);
+  font-family: fraunces;
 }
 
 .praktisch ul {
-  padding-left: var(--space-m);
+  padding-left: 1rem;
 }
 
 .praktisch li {
-  margin-bottom: var(--space-xs);
+  padding-bottom: 0.5rem;
 }
 
 footer {
   background-image: url(../afbeeldingen/golfjes.png);
   background-repeat: repeat;
-  border-top: 1px var(--lijn) solid;
-  padding: var(--space-xl) 0;
-  margin-top: var(--space-xl);
-  color: var(--gedempt);
-  font-size: var(--text-s);
   display: grid;
   place-items: center;
-  text-align: center;
+  padding: 1rem;
 }
 
 footer p {
-  padding: var(--space-s) var(--space-m);
-  background-color: var(--oppervlak);
+  margin: 3rem 1rem;
+  width: fit-content;
+  background-color: white;
+  text-align: center;
 }
 
-@media (max-width: 800px) {
+@media (min-width: 1100px) {
   main {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .praktisch {
-    background-repeat: no-repeat;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    padding-left: 25%;
+    padding-right: 25%;
   }
 }
