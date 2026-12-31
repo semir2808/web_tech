@@ -15,54 +15,56 @@
 
 /* === the grid in the middle of the window (4.7) === */
 body {
-  background-color: var(--papier);
+  min-height: 100svh;
   display: grid;
   place-items: center;
-  min-height: 100vh;
 }
+
 .rooster {
   display: grid;
-  grid-template-columns: repeat(3, 10rem);
+  grid-template-columns: repeat(3, 1fr);
   gap: 3rem;
 }
-/* === the tiles: a shape and a colour that change together (8.4, 8.6) === */
+
 .tegel {
-  height: 8rem;
-  background-color: var(--oranje);
-  clip-path: var(--pijl-rechts);
-  animation: pijlen var(--duur) infinite;
+  width: 12rem;
+  height: 10rem;
 }
 
-div :nth-child(odd) {
+.tegel:nth-child(even) {
+  animation: pijlen-even var(--duur) var(--curve) infinite;
 }
 
-div :nth-child(even) {
-  animation-delay: calc(var(--duur) / -3);
+.tegel:nth-child(odd) {
+  animation: pijlen-oneven var(--duur) var(--curve) infinite;
 }
-/* === keyframes: three stops === */
-@keyframes pijlen {
-  0%,
-  100% {
-    clip-path: var(--pijl-rechts);
-    background-color: orange;
-  }
-  33% {
+
+@keyframes pijlen-even {
+  0% {
     clip-path: var(--vierkant);
     background-color: var(--groen);
   }
-  66% {
+  50% {
     clip-path: var(--pijl-links);
     background-color: var(--blauw);
   }
+  100% {
+    clip-path: var(--pijl-rechts);
+    background-color: var(--oranje);
+  }
 }
 
-/* === reduced motion (8.5) === */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01 !important;
+@keyframes pijlen-oneven {
+  0% {
+    clip-path: var(--pijl-rechts);
+    background-color: var(--oranje);
+  }
+  50% {
+    clip-path: var(--vierkant);
+    background-color: var(--groen);
+  }
+  100% {
+    clip-path: var(--pijl-links);
+    background-color: var(--blauw);
   }
 }
