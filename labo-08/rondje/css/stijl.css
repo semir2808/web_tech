@@ -12,42 +12,46 @@
 }
 
 /* === the stage fills the window === */
-.piste {
-  height: 100svh;
-  background-color: var(--papier);
+./* stijl.css - labo 8, rondje (reset.css is linked before this file) */
+
+/* === tokens: colours, one duration and one curve (8.1) === */
+:root {
+  --papier: hsl(47 20% 92%);
+  --geel: hsl(50 88% 61%);
+  --oranje: hsl(27 67% 48%);
+  --rood: hsl(8 72% 35%);
+  --bordeaux: hsl(2 80% 25%);
+  --duur: 8s;
+  --curve: ease-in-out;
 }
 
+/* === the stage fills the window === */
 .blok {
-  height: 50%;
-  width: 50%;
-  background-color: var(--geel);
-  animation: bewegen var(--duur) ease-in-out infinite;
+  width: 50vw;
+  height: 50vh;
+  background-color: yellow;
+  animation: rondje var(--duur) var(--curve) infinite;
 }
-/* === the box and its animation (8.4) === */
-@keyframes bewegen {
+
+@keyframes rondje {
   0% {
     transform: translate(0, 0);
     background-color: var(--geel);
   }
-
   25% {
     transform: translate(100%, 0);
     background-color: var(--oranje);
   }
   50% {
     transform: translate(100%, 100%);
-    background-color: var(--rood);
+    background-color: red;
   }
   75% {
-    transform: translate(0, 100%);
+    transform: translate(0%, 100%);
     background-color: var(--bordeaux);
   }
   100% {
-    transform: translate(0, 0);
+    transform: translate(0%, 0%);
     background-color: var(--geel);
   }
 }
-
-/* === keyframes: four stops, a place and a colour each === */
-
-/* === reduced motion (8.5) === */
