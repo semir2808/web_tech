@@ -28,39 +28,64 @@
 }
 
 /* === base: header, list, footer at the bottom (4.7) === */
+/* stijl.css - labo 8, vertrekbord (reset.css and fonts.css are linked before this file) */
+
+/* === tokens: a dark board === */
+:root {
+  --oppervlak: hsl(210 30% 10%);
+  --inkt: hsl(45 30% 92%);
+  --gedempt: hsl(210 10% 65%);
+  --accent: hsl(45 95% 55%);
+  --lijn: hsl(210 15% 25%);
+  --tekst: "Atkinson Hyperlegible";
+  --duur: 200ms;
+  --hoeken: 0.5rem;
+
+  /* type scale, ratio 1.25 */
+  --text-s: 0.8rem;
+  --text-m: 1rem;
+  --text-l: 1.25rem;
+  --text-xl: 1.563rem;
+  --text-xxl: 1.953rem;
+  --text-xxxl: 2.441rem;
+
+  /* spacing scale, doubling */
+  --space-xs: 0.25rem;
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 2rem;
+  --space-xl: 4rem;
+}
+
+/* === base: header, list, footer at the bottom (4.7) === */
+
 body {
+  padding: 1.5rem;
   background-color: var(--oppervlak);
-  color: var(--inkt);
-  padding: var(--space-l);
-  font-family: "Atkinson Hyperlegible";
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
+  color: white;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+main {
+  min-height: calc(100svh - 9rem);
 }
 
 .naam {
   color: var(--gedempt);
-  text-transform: uppercase;
-  font-size: var(--text-s);
-}
-
-header h1 {
-  padding: var(--space-xs) 0;
 }
 
 .live {
   color: var(--accent);
-  text-transform: uppercase;
-  font-size: var(--text-s);
-  letter-spacing: 0.1em;
   font-weight: bold;
+  text-transform: uppercase;
 }
 
 .live::before {
   content: "";
-  height: 0.5rem;
-  width: 0.5rem;
   background-color: var(--accent);
+  height: 0.7rem;
+  width: 0.7rem;
   border-radius: 0.5rem;
   display: inline-block;
   margin-right: 0.3rem;
@@ -69,62 +94,36 @@ header h1 {
 .vertrekken {
   display: flex;
   flex-direction: column;
-  margin-left: none;
-  padding-left: 0;
-}
-
-main {
-  flex: 1;
+  gap: 1rem;
+  list-style: none;
+  padding: 2rem 0rem 2rem 0rem;
 }
 
 .vertrek {
   display: grid;
   grid-template-columns: auto auto 1fr;
-  gap: var(--space-l);
-  border-bottom: var(--lijn) 1px solid;
-  padding: var(--space-m) 0;
+  gap: 2rem;
+  border-bottom: 1px var(--lijn) solid;
+  padding-bottom: 1rem;
 }
 
-.status {
-  place-self: end;
+.vertrekken li span:nth-of-type(3) {
+  display: flex;
+  justify-content: flex-end;
 }
 
-.vertrokken {
-  color: var(--gedempt);
-}
-
-.tijd {
-  font-size: var(--text-l);
-  font-weight: bold;
-}
-
-.vertrokken .status {
-  font-size: 0.6rem;
-  letter-spacing: 0.1rem;
-}
-
-.status {
-  font-size: 0.8rem;
-}
-
-.extra {
-  color: var(--accent);
-}
-
-.laden::before {
+.vertrekken li:nth-of-type(4) span:nth-of-type(3)::before {
   content: "";
   display: inline-block;
-  margin-right: 0.3rem;
-  width: 12px;
-  height: 12px;
+  height: 0.6rem;
+  width: 0.6rem;
   border-radius: 0.5rem;
-  border: solid 3px var(--gedempt);
+  border: var(--lijn) 2px solid;
+  margin-right: 0.3rem;
   border-top-color: var(--accent);
-  vertical-align: middle;
 }
 
-footer {
-  display: fex;
-  flex-direction: column;
-  justify-content: flex-end;
+.vertrekken li:nth-of-type(4) span:nth-of-type(3) {
+  display: flex;
+  align-items: center;
 }
