@@ -17,87 +17,92 @@
 /* === the canvas: four columns that fill the window (4.5) === */
 
 .doek {
-  min-height: 100svh;
   display: grid;
-  grid-template-columns: 10% 24% 6% auto;
+  grid-template-columns: 2fr 6fr 1fr 11fr;
 }
 
 .rand {
-  display: grid;
-  grid-template-rows: auto 7.5rem 18rem;
+  display: flex;
+  flex-direction: column;
 }
 
 .snippers {
-  background-color: var(--creme);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-around;
-  align-items: center;
-  overflow: hidden;
+  background-color: var(--zand);
+  height: 50vh;
 }
 
-.snippers > span {
+.snippers span {
   background-color: var(--inkt);
-  width: 4.5rem;
-  height: 1rem;
+  height: 8vh;
+  width: 0.7rem;
+  display: flex;
+  margin: 0 auto;
 }
 
-.snippers > span:nth-child(1) {
-  transform: rotate(-50deg);
+.snippers span:nth-of-type(1) {
+  transform: rotate(45deg);
 }
-.snippers > span:nth-child(2) {
-  transform: rotate(0deg);
+
+.snippers span:nth-of-type(2) {
+  transform: rotate(90deg);
 }
-.snippers > span:nth-child(3) {
-  transform: rotate(55deg);
+
+.snippers span:nth-of-type(3) {
+  transform: rotate(-45deg);
 }
-.snippers > span:nth-child(4) {
-  transform: rotate(-30deg);
+
+.snippers span:nth-of-type(4) {
+  transform: rotate(45deg);
 }
-.snippers > span:nth-child(5) {
-  transform: rotate(65deg);
+
+.snippers span:nth-of-type(5) {
+  transform: rotate(-45deg);
 }
-.snippers > span:nth-child(6) {
-  transform: rotate(-20deg);
+
+.snippers span:nth-of-type(6) {
+  transform: rotate(45deg);
 }
 
 .banden {
-  background-image: repeating-linear-gradient(
-    var(--marine) 0 2.5rem,
-    var(--creme) 2.5rem 5rem
+  background: repeating-linear-gradient(
+    var(--marine) 0vh 3.3vh,
+    var(--zand) 3.3vh 6.6vh
   );
+  height: 10vh;
+  width: 100%;
 }
 
 .hoek {
-  background-image: repeating-linear-gradient(
+  background: repeating-linear-gradient(
     135deg,
-    var(--geel) 0 6rem,
-    var(--zand) 6rem 9rem
+    var(--geel) 0vh 13vh,
+    var(--zand) 13vh 20vh
   );
+  height: 40vh;
 }
 
 .breed {
-  background-image: repeating-linear-gradient(
+  background: repeating-linear-gradient(
     135deg,
-    var(--rood) 0 6rem,
-    var(--blauw) 6rem 12rem
+    var(--rood) 0vh 13vh,
+    var(--marine) 13vh 26vh
   );
+  min-height: 100vh;
 }
 
 .blokken {
-  background-image: repeating-linear-gradient(
-    var(--zwart) 0 3.5rem,
-    var(--wit) 3.5rem 7rem
+  min-height: 100vh;
+  background: repeating-linear-gradient(
+    var(--zwart) 0vh 7vh,
+    var(--zand) 7vh 14vh
   );
 }
 
 .fijn {
-  background-image: repeating-linear-gradient(
+  min-height: 100vh;
+  background: repeating-linear-gradient(
     135deg,
-    var(--blauw) 0 3rem,
-    var(--wit) 3rem 6rem
+    var(--blauw) 0vh 6vh,
+    var(--wit) 6vh 11.9vh
   );
 }
-/* === column 1: six dashes (8.3), bands and a corner (8.7) === */
-
-/* === column 2 to 4: one repeating gradient each (8.7) === */
