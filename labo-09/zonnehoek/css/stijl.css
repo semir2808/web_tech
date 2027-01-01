@@ -2,27 +2,193 @@
 
 /* === tokens === */
 :root {
+  --color-surface: hsl(45 40% 97%);
+  --color-ink: hsl(150 25% 12%);
+  --color-muted: hsl(150 8% 40%);
+  --color-accent: hsl(150 45% 28%);
+  --color-line: hsl(45 20% 82%);
 
+  --font-body: "Atkinson Hyperlegible", Verdana, sans-serif;
+  --radius: 0.5rem;
+
+  --duur: 200ms;
+  --curve: ease-out;
+
+  --text-s: 0.8rem;
+  --text-m: 1rem;
+  --text-l: 1.25rem;
+  --text-xl: 1.563rem;
+  --text-xxl: 1.953rem;
+
+  --space-xs: 0.25rem;
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 2rem;
+  --space-xl: 4rem;
 }
 
 /* === base === */
+body {
+  background-color: var(--color-surface);
+}
+
+main {
+  margin: 0 1rem;
+}
+
+* {
+  font-family: Atkinson Hyperlegible;
+}
 
 /* === the bar and the menu button === */
+header {
+  display: flex;
+  justify-content: space-between;
+  padding: 1.5rem 1rem;
+  align-items: center;
+  border-bottom: var(--color-line) 1px solid;
+}
+
+header button {
+  display: flex;
+  gap: 0.5rem;
+  background-color: var(--color-surface);
+  border: var(--color-line) 1px solid;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+}
+
+.naam {
+  font-weight: bold;
+  font-size: 1.3rem;
+}
 
 /* === the menu: a popover under the bar on narrow screens (8.8, 8.9) === */
+nav[popover] {
+  inset: 4.5rem var(--space-m) auto;
+  margin: 0;
+  width: auto;
+  padding: var(--space-m);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  border: 1px solid var(--color-line);
+  border-radius: 0.5rem;
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.15);
+}
+
+nav[popover]::backdrop {
+  background-color: rgb(0 0 0 / 0.3);
+}
+
+nav[popover] ul {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  padding-left: var(--space-m);
+  justify-items: center;
+}
+
+nav[popover] li {
+  padding-bottom: 0.7rem;
+  padding-top: 0.7rem;
+  padding-left: 0.5rem;
+}
+
+nav[popover] a {
+  padding: 0.7rem;
+}
+
+nav[popover] a {
+  color: var(--color-ink);
+  text-decoration: none;
+  font-weight: bold;
+}
 
 /* === the questions: details and summary (8.8), an arrow that turns (8.6) === */
+main h1 {
+  padding-top: 3rem;
+  padding-bottom: 1.5rem;
+}
+
+.lead {
+  color: var(--color-muted);
+  line-height: 1.5em;
+  font-size: 1.2rem;
+  padding-bottom: 3rem;
+}
+
+details {
+  padding: 1.3rem 0;
+  border-bottom: 1px var(--color-line) solid;
+}
+
+main {
+  padding-bottom: 4.5rem;
+}
+
+details summary {
+  font-weight: bold;
+}
+details p {
+  padding: 1rem 2rem;
+  line-height: 1.4em;
+}
 
 /* === hover only where hovering exists (6.9) === */
 @media (hover: hover) {
-
+  button:hover {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+  nav[popover] li:hover {
+    background-color: var(--color-accent);
+    border-radius: 0.5rem;
+  }
 }
 
 /* === from 48rem: no button, the navigation is a plain row (8.9) === */
 @media (width >= 48rem) {
+  main {
+    max-width: 60rem;
+    margin: 0 auto;
+  }
+  .menu-knop {
+    display: none;
+  }
 
+  nav[popover] {
+    display: block;
+    box-shadow: none;
+    border: 0;
+    padding: 0;
+    position: static;
+  }
+  nav ul {
+    display: flex;
+    flex-direction: row !important;
+    gap: var(--space-m);
+  }
 }
 
 /* === footer === */
 
+footer {
+  display: flex;
+  justify-content: center;
+  padding: 3rem;
+  text-align: center;
+  color: var(--color-muted);
+  border-top: 1px var(--color-line) solid;
+}
+
 /* === reduced motion (8.5) === */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
