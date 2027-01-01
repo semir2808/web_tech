@@ -117,6 +117,32 @@ main h1 {
   padding-bottom: 3rem;
 }
 
+summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  padding: var(--space-m) 0;
+  font-weight: 700;
+  list-style: none; /* the browser's triangle goes; ours comes below */
+  cursor: pointer;
+  transition: color var(--duur) var(--curve);
+}
+
+summary::before {
+  content: "";
+  flex-shrink: 0;
+  width: 0.5em;
+  height: 0.5em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg); /* points right */
+  transition: transform var(--duur) var(--curve);
+}
+
+details[open] summary::before {
+  transform: rotate(45deg); /* points down */
+}
+
 details {
   padding: 1.3rem 0;
   border-bottom: 1px var(--color-line) solid;
