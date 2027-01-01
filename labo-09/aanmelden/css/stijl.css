@@ -2,26 +2,191 @@
 
 /* === tokens: colours, the font, sizes, one duration and one curve; accent-color for the checkbox (9.7) === */
 :root {
+  --pagina: hsl(230 20% 94%);
+  --paneel: hsl(230 35% 24%);
+  --bovenaan: hsl(230 35% 14%);
+  --onderaan: hsl(230 35% 7%);
 
+  --inkt: hsl(230 30% 94%);
+  --gedempt: hsl(230 15% 72%);
+  --accent: hsl(225 90% 72%);
+  --licht-accent: hsl(225 90% 82%);
+  --veld: hsl(230 25% 30%);
+  --lijn: hsl(230 20% 48%);
+  --fout: hsl(15 95% 72%);
+  --font: Atkinson Hyperlegible;
+  --duur: 200ms;
+  --curve: ease-out;
 }
 
 /* === base: the phone. The panel fills the window (6.3), with a subtle gradient (8.7) === */
+main {
+  min-height: 100svh;
+  color: var(--inkt);
+  padding: 2rem;
+  background-image: linear-gradient(var(--bovenaan), var(--onderaan));
+}
+
+* {
+  font-family: var(--font);
+}
+
+.merk {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
 
 /* === one focus ring for everything that can take focus (9.7) === */
 
+:focus-visible {
+  outline: 0.2rem solid var(--accent);
+  outline-offset: 0.2rem;
+}
+
 /* === the tabs === */
+.tabs {
+  display: flex;
+  padding-left: 0;
+  list-style: none;
+  gap: 1rem;
+  text-transform: uppercase;
+  font-size: 1rem;
+  padding: 1.5rem 0;
+}
+
+.tabs li a {
+  text-decoration: none;
+  color: var(--inkt);
+}
+
+nav ul li:nth-of-type(1) {
+  position: relative;
+  padding-bottom: 0.3rem;
+}
+
+nav ul li:nth-of-type(2) {
+  position: relative;
+  padding-bottom: 0.3rem;
+}
+
+nav ul li:nth-of-type(1)::before {
+  content: "";
+  width: 100%;
+  height: 2px;
+  display: block;
+  position: absolute;
+  bottom: 0;
+  background-color: var(--accent);
+}
+
+nav ul li:nth-of-type(2)::before {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duur) var(--curve);
+  content: "";
+  width: 100%;
+  height: 2px;
+  display: block;
+  position: absolute;
+  bottom: 0;
+  background-color: var(--accent);
+}
 
 /* === the form: fields, labels, the checkbox === */
+form div:nth-of-type(1),
+form div:nth-of-type(2) {
+  display: flex;
+  flex-direction: column;
+}
 
+.veld input {
+  background-color: var(--veld);
+  border-radius: 0.3rem;
+  border: solid var(--lijn) 1px;
+  min-height: 2rem;
+}
+
+.keuze {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.keuze input {
+  accent-color: var(--accent);
+  width: 1.25rem;
+  height: 1.25rem;
+}
 /* === errors: hidden until the user has filled in the field wrongly (9.6) === */
+.fout {
+  display: none;
+  color: var(--fout);
+}
+
+input:user-invalid {
+  border-color: var(--fout);
+  border-width: 2px;
+}
+
+.veld:has(:user-invalid) > label {
+  color: var(--fout);
+}
+
+.veld:has(:user-invalid) > .fout {
+  display: block;
+}
 
 /* === the button: the transition on the base state (8.2) === */
+button {
+  background-color: var(--accent);
+  border-radius: 0.3rem;
+  border: 1px var(--lijn) solid;
+  width: 100%;
+  min-height: 2rem;
+  font-weight: bold;
+  margin-top: 1rem;
+  margin-bottom: 2rem;
+}
 
+form {
+  border-bottom: var(--lijn) solid 1px;
+  margin-bottom: 2rem;
+}
+
+.vergeten a {
+  color: var(--accent);
+  display: flex;
+  justify-content: center;
+}
 /* === hover only where hovering exists (6.9) === */
 @media (hover: hover) {
-
+  nav ul li:nth-of-type(2):hover::before {
+    transform: scaleX(1);
+  }
 }
 
 /* === from 50rem: a card in the middle of the page (6.4) === */
+@media (min-width: 50rem) {
+  body {
+    display: grid;
+    place-items: center;
+    min-height: 100svh;
+  }
+  main {
+    width: 24rem;
+    min-height: 0;
+    border-radius: 0.5rem;
+    box-shadow: 0 1rem 3rem rgb(0 0 0 / 0.3);
+  }
+}
 
 /* === reduced motion (8.5) === */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
